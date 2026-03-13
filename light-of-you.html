@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>りさへ — 君という光</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Caveat:wght@400;500;600&family=Noto+Serif+JP:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --cream:#f6f0e6;--warm:#ede4d4;--champagne:#f0e8da;
+  --umber:#1c0e06;--brown:#3a2418;--mid:#7a6858;--soft:#a89888;
+  --rose:#c07868;--dusty:#b88080;--blush:#d8a8a0;
+  --gold:#c8a050;--honey:#d4b468;--amber:#e0c888;
+  --peach:#e8cca8;--ivory:#fff8f0;
+}
+
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  background:var(--cream);color:var(--brown);
+  font-family:'Noto Serif JP','EB Garamond',serif;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+
+/* ═══ FIXED LAYERS ═══ */
+#bokeh-cv{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* Film grain via SVG noise */
+#grain{
+  position:fixed;top:-10%;left:-10%;width:120%;height:120%;
+  z-index:80;pointer-events:none;opacity:.035;
+  filter:url(#noiseFilter);
+  background:rgba(180,160,130,.5);
+  animation:grainDrift 0.8s steps(4) infinite;
+}
+@keyframes grainDrift{
+  0%{transform:translate(0,0)}25%{transform:translate(-2%,1%)}
+  50%{transform:translate(1%,-1%)}75%{transform:translate(-1%,2%)}
+  100%{transform:translate(0,0)}
+}
+
+/* Light leak overlays */
+.leak{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  z-index:1;pointer-events:none;opacity:0;
+  transition:opacity 2s ease;mix-blend-mode:soft-light;
+}
+.leak-1{background:linear-gradient(135deg,rgba(224,200,136,.3) 0%,transparent 50%,rgba(200,120,104,.15) 100%)}
+.leak-2{background:linear-gradient(225deg,rgba(216,168,160,.2) 0%,transparent 40%,rgba(200,160,80,.2) 100%)}
+
+/* Progress */
+#prog{
+  position:fixed;top:0;left:0;height:2px;z-index:100;
+  background:linear-gradient(90deg,var(--gold),var(--rose),var(--honey));
+  box-shadow:0 0 8px rgba(200,160,80,.4);
+  transition:width .08s linear;
+}
+
+/* Opening veil — photo developing from white */
+#veil{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  z-index:200;background:var(--ivory);
+  pointer-events:none;
+  animation:develop 3.5s cubic-bezier(.25,.46,.45,.94) .3s forwards;
+}
+@keyframes develop{
+  0%{opacity:1}
+  60%{opacity:.6}
+  100%{opacity:0;visibility:hidden}
+}
+
+/* ═══ SECTIONS ═══ */
+.sc{
+  position:relative;z-index:2;
+  min-height:100vh;width:100%;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  padding:4rem 1.5rem;
+}
+
+/* ═══ HERO ═══ */
+#hero{height:100vh;padding:0}
+.hero-in{text-align:center}
+.hero-in > *{
+  opacity:0;filter:blur(10px);
+  animation:lensFocus 2s cubic-bezier(.16,1,.3,1) forwards;
+}
+.hero-in > *:nth-child(1){animation-delay:2.5s}
+.hero-in > *:nth-child(2){animation-delay:3s}
+.hero-in > *:nth-child(3){animation-delay:3.4s}
+.hero-in > *:nth-child(4){animation-delay:3.8s}
+.hero-in > *:nth-child(5){animation-delay:4.2s}
+
+@keyframes lensFocus{
+  0%{opacity:0;filter:blur(10px);transform:scale(1.04)}
+  100%{opacity:1;filter:blur(0);transform:scale(1)}
+}
+
+.h-to{
+  font-family:'Caveat',cursive;font-weight:400;
+  font-size:clamp(1.2rem,2.5vw,1.6rem);
+  color:var(--rose);letter-spacing:.08em;margin-bottom:2rem;
+}
+.h-names{
+  font-family:'EB Garamond',serif;font-weight:400;
+  font-size:clamp(1rem,2vw,1.5rem);
+  letter-spacing:.5em;color:var(--soft);margin-bottom:.5rem;
+}
+.h-title{
+  font-family:'EB Garamond',serif;font-weight:500;
+  font-size:clamp(2.8rem,7.5vw,5.5rem);line-height:1.15;
+  color:var(--umber);margin-bottom:.8rem;
+}
+.h-title i{
+  font-style:italic;
+  background:linear-gradient(135deg,var(--gold),var(--rose));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.h-sub{
+  font-family:'Noto Serif JP',serif;font-weight:200;
+  font-size:clamp(.8rem,1.5vw,1rem);
+  color:var(--soft);letter-spacing:.2em;margin-top:.3rem;
+}
+.h-date{
+  font-family:'Caveat',cursive;font-size:.85rem;
+  color:var(--dusty);letter-spacing:.1em;margin-top:2.5rem;
+}
+
+.scroll-cue{
+  position:absolute;bottom:2.5rem;left:50%;
+  transform:translateX(-50%);text-align:center;
+  animation:float 3.5s ease-in-out infinite;
+}
+.scroll-cue span{
+  font-family:'Caveat',cursive;font-size:.75rem;
+  color:var(--soft);letter-spacing:.3em;display:block;margin-bottom:.8rem;
+}
+.scroll-cue i{
+  display:block;width:1px;height:36px;margin:0 auto;
+  background:linear-gradient(var(--rose),transparent);opacity:.35;
+}
+@keyframes float{0%,100%{transform:translateX(-50%) translateY(0);opacity:.7}50%{transform:translateX(-50%) translateY(10px);opacity:.3}}
+
+/* ═══ LETTER SECTIONS — Camera Focus Reveal ═══ */
+.letter{padding:5rem 1.5rem}
+
+.card{
+  max-width:620px;text-align:center;
+  opacity:0;filter:blur(14px);
+  transform:scale(1.02);
+  transition:opacity 1.8s cubic-bezier(.16,1,.3,1),
+             filter 2s cubic-bezier(.16,1,.3,1),
+             transform 2s cubic-bezier(.16,1,.3,1);
+}
+.card.focused{opacity:1;filter:blur(0);transform:scale(1)}
+
+.c-num{
+  font-family:'Caveat',cursive;font-size:1rem;
+  color:var(--rose);margin-bottom:2rem;opacity:.6;
+}
+.c-head{
+  font-family:'EB Garamond',serif;font-weight:500;
+  font-size:clamp(1.4rem,3.5vw,2.2rem);
+  line-height:1.6;color:var(--umber);margin-bottom:1.5rem;
+}
+.c-line{
+  width:40px;height:1px;margin:0 auto 2rem;
+  background:linear-gradient(90deg,transparent,var(--rose),transparent);
+  opacity:.3;
+}
+.c-body{
+  font-family:'Noto Serif JP',serif;font-weight:300;
+  font-size:clamp(.88rem,1.5vw,.98rem);
+  line-height:2.6;color:var(--mid);
+}
+.c-body em{
+  font-style:normal;color:var(--rose);
+  font-family:'EB Garamond',serif;font-style:italic;
+  font-size:1.15em;
+}
+
+/* Handwritten accent lines */
+.handwritten{
+  font-family:'Caveat',cursive;font-weight:500;
+  font-size:clamp(1.1rem,2.2vw,1.4rem);
+  color:var(--rose);margin-top:2rem;
+  min-height:2em;
+}
+.handwritten .pen{
+  display:inline-block;width:2px;height:1.1em;
+  background:var(--rose);margin-left:1px;
+  animation:blink .9s step-end infinite;vertical-align:text-bottom;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* ═══ AQUARIUS — warm gold on cream ═══ */
+#aq{min-height:100vh}
+#aq-cv{position:absolute;top:0;left:0;width:100%;height:100%;z-index:1}
+.aq-inner{
+  position:relative;z-index:2;text-align:center;max-width:520px;
+  opacity:0;filter:blur(12px);transform:scale(1.02);
+  transition:all 2s cubic-bezier(.16,1,.3,1);
+}
+.aq-inner.focused{opacity:1;filter:blur(0);transform:scale(1)}
+
+.aq-sym{
+  font-size:clamp(2.5rem,5vw,3.5rem);color:var(--gold);
+  margin-bottom:.3rem;
+  text-shadow:0 0 30px rgba(200,160,80,.2);
+}
+.aq-label{
+  font-family:'Caveat',cursive;font-size:.8rem;
+  color:var(--gold);letter-spacing:.2em;margin-bottom:2rem;opacity:.6;
+}
+.aq-body{
+  font-family:'Noto Serif JP',serif;font-weight:300;
+  font-size:clamp(.9rem,1.6vw,1.02rem);line-height:2.5;color:var(--mid);
+}
+.aq-body strong{color:var(--gold);font-weight:400}
+
+/* ═══ QUIZ ═══ */
+#qgate{min-height:35vh}
+.gate-h{
+  font-family:'EB Garamond',serif;font-weight:500;
+  font-size:clamp(1.3rem,3vw,2rem);color:var(--umber);
+  opacity:0;filter:blur(8px);transition:all 1.2s ease;
+}
+.gate-p{
+  font-family:'Caveat',cursive;font-size:1rem;
+  color:var(--dusty);margin-top:.6rem;
+  opacity:0;filter:blur(6px);transition:all 1.2s ease .3s;
+}
+.focused .gate-h,.focused .gate-p{opacity:1;filter:blur(0)}
+
+#quiz{
+  min-height:100vh;
+  background:radial-gradient(ellipse at 50% 50%,rgba(240,232,218,.5),transparent);
+}
+.qbox{max-width:540px;width:100%;text-align:center}
+.qdots{display:flex;gap:8px;justify-content:center;margin-bottom:2.5rem}
+.qd{
+  width:8px;height:8px;border-radius:50%;
+  background:rgba(200,160,80,.15);border:1px solid rgba(200,160,80,.2);
+  transition:all .5s;
+}
+.qd.on{background:var(--gold);box-shadow:0 0 10px rgba(200,160,80,.3);transform:scale(1.4)}
+.qd.ok{background:var(--rose);border-color:var(--rose);box-shadow:0 0 8px rgba(192,120,104,.2)}
+
+.qtag{font-family:'Caveat',cursive;font-size:.75rem;color:var(--soft);letter-spacing:.2em;margin-bottom:.3rem}
+.qcat{
+  font-family:'Caveat',cursive;font-size:.7rem;letter-spacing:.15em;
+  padding:.2rem .8rem;border-radius:20px;display:inline-block;margin-bottom:1.5rem;
+}
+.qcat-l{color:var(--rose);background:rgba(192,120,104,.08);border:1px solid rgba(192,120,104,.15)}
+.qcat-n{color:var(--gold);background:rgba(200,160,80,.08);border:1px solid rgba(200,160,80,.15)}
+
+.qq{
+  font-family:'Noto Serif JP',serif;font-weight:300;
+  font-size:clamp(.95rem,1.8vw,1.15rem);
+  line-height:1.9;color:var(--brown);margin-bottom:2rem;
+}
+
+.qopts{display:flex;flex-direction:column;gap:9px}
+.qo{
+  padding:.85rem 1.2rem;
+  border:1px solid rgba(200,160,80,.12);border-radius:12px;
+  background:rgba(255,248,240,.5);color:var(--brown);
+  font-family:'Noto Serif JP',serif;font-weight:300;font-size:.86rem;
+  cursor:pointer;transition:all .4s cubic-bezier(.16,1,.3,1);text-align:left;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.qo:hover{
+  border-color:rgba(200,160,80,.3);
+  background:rgba(255,248,240,.8);
+  transform:translateX(4px);
+  box-shadow:0 4px 20px rgba(200,160,80,.08);
+}
+.qo.yes{
+  border-color:var(--gold);background:rgba(200,160,80,.1);
+  color:var(--gold);animation:warmGlow .6s ease;
+}
+.qo.no{
+  border-color:var(--dusty);background:rgba(184,128,128,.06);
+  animation:shake .45s ease;
+}
+@keyframes warmGlow{50%{box-shadow:0 0 30px rgba(200,160,80,.15)}}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+
+.qfb{
+  margin-top:1.2rem;font-family:'Caveat',cursive;font-weight:500;
+  font-size:.95rem;line-height:1.6;color:var(--gold);
+  opacity:0;transform:translateY(6px);transition:all .5s;
+}
+.qfb.on{opacity:1;transform:none}
+
+.qnx{
+  display:none;margin:1.5rem auto 0;padding:.6rem 2rem;
+  border:1px solid rgba(192,120,104,.25);border-radius:30px;
+  background:transparent;color:var(--rose);
+  font-family:'Caveat',cursive;font-size:.9rem;letter-spacing:.1em;
+  cursor:pointer;transition:all .4s;
+}
+.qnx:hover{background:rgba(192,120,104,.06);transform:translateY(-2px)}
+.qnx.on{display:inline-block;animation:fadeY .5s ease}
+
+/* ═══ GAME ═══ */
+#game{
+  min-height:100vh;display:none;
+  background:radial-gradient(ellipse at 50% 40%,rgba(240,232,218,.6),transparent);
+}
+#game.on{display:flex}
+.g-t{font-family:'EB Garamond',serif;font-weight:500;font-size:clamp(1.1rem,2.5vw,1.5rem);color:var(--umber);margin-bottom:.3rem;text-align:center}
+.g-s{font-family:'Caveat',cursive;font-size:.9rem;color:var(--soft);margin-bottom:1.5rem;text-align:center}
+#gwrap{
+  position:relative;width:min(440px,88vw);height:min(340px,52vh);
+  border:1px solid rgba(200,160,80,.12);border-radius:16px;overflow:hidden;
+  background:rgba(255,248,240,.6);cursor:none;
+  box-shadow:0 8px 40px rgba(28,14,6,.04);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+}
+#gcv{width:100%;height:100%;display:block}
+.g-h{margin-top:1.2rem;font-family:'Caveat',cursive;font-size:1.1rem;color:var(--rose);text-align:center}
+.g-h b{color:var(--gold);font-size:1.2rem}
+#gdone{display:none;text-align:center;margin-top:1rem;animation:fadeY .8s ease}
+#gdone p{font-family:'Caveat',cursive;font-weight:500;color:var(--gold);font-size:1rem;margin-bottom:.6rem}
+
+/* ═══ FINALE — Overexposure then develop ═══ */
+#finale{
+  min-height:100vh;display:none;position:relative;
+  background:radial-gradient(ellipse at 50% 50%,rgba(255,248,240,1),var(--cream));
+}
+#finale.on{display:flex}
+#fcv{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+.f-veil{
+  position:absolute;top:0;left:0;width:100%;height:100%;z-index:3;
+  background:var(--ivory);
+  animation:devPhoto 3s cubic-bezier(.25,.46,.45,.94) .2s forwards;
+}
+@keyframes devPhoto{
+  0%{opacity:1}
+  40%{opacity:.5}
+  100%{opacity:0;visibility:hidden}
+}
+
+.f-wrap{
+  position:relative;z-index:4;text-align:center;max-width:650px;
+  opacity:0;filter:blur(12px);transform:scale(.92);
+  animation:focusIn 3s cubic-bezier(.16,1,.3,1) 1.5s forwards;
+}
+@keyframes focusIn{to{opacity:1;filter:blur(0);transform:scale(1)}}
+
+.f-heart{
+  font-size:3rem;margin-bottom:1.5rem;display:inline-block;
+  color:var(--rose);
+  animation:beat 1.3s ease-in-out infinite;
+  filter:drop-shadow(0 0 15px rgba(192,120,104,.3));
+}
+@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.3)}28%{transform:scale(1)}42%{transform:scale(1.15)}56%{transform:scale(1)}}
+
+.f-head{
+  font-family:'EB Garamond',serif;font-weight:500;
+  font-size:clamp(2rem,5.5vw,3.8rem);line-height:1.35;
+  color:var(--umber);margin-bottom:2rem;
+}
+.f-head i{
+  font-style:italic;
+  background:linear-gradient(135deg,var(--gold),var(--rose));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.f-msg{
+  font-family:'Noto Serif JP',serif;font-weight:300;
+  font-size:clamp(.88rem,1.5vw,1rem);line-height:2.7;color:var(--mid);
+  margin-bottom:2.5rem;
+}
+.f-msg strong{color:var(--rose);font-weight:400}
+
+.f-sig{
+  font-family:'Caveat',cursive;font-weight:500;
+  font-size:1.3rem;color:var(--gold);
+  opacity:0;animation:fadein 1.5s ease 4s forwards;
+}
+.f-end{
+  margin-top:2rem;font-family:'Caveat',cursive;font-weight:400;
+  font-size:.85rem;color:var(--soft);letter-spacing:.15em;
+  opacity:0;animation:fadein 1.5s ease 5s forwards;
+}
+@keyframes fadein{to{opacity:.8}}
+@keyframes fadeY{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+@media(max-width:600px){
+  .card,.aq-inner{padding:0 .3rem}
+  .qo{padding:.75rem 1rem;font-size:.82rem}
+  #gwrap{height:min(280px,48vh)}
+}
+</style>
+
+<!-- SVG noise filter for film grain -->
+<svg style="display:none">
+  <filter id="noiseFilter">
+    <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="4" stitchTiles="stitch" result="noise"/>
+    <feColorMatrix in="noise" type="saturate" values="0"/>
+  </filter>
+</svg>
+</head>
+<body>
+
+<!-- Fixed visual layers -->
+<canvas id="bokeh-cv"></canvas>
+<div id="grain"></div>
+<div class="leak leak-1" id="leak1"></div>
+<div class="leak leak-2" id="leak2"></div>
+<div id="prog"></div>
+<div id="veil"></div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero" class="sc">
+  <div class="hero-in">
+    <p class="h-to">りさへ</p>
+    <p class="h-names">JUNSEOP &ensp;&&ensp; RISA</p>
+    <h1 class="h-title">The Light <i>of You</i></h1>
+    <p class="h-sub">君という光に、包まれて</p>
+    <p class="h-date">White Day — March 14, 2026</p>
+  </div>
+  <div class="scroll-cue"><span>scroll</span><i></i></div>
+</section>
+
+<!-- ═══ AQUARIUS (warm gold) ═══ -->
+<section id="aq" class="sc">
+  <canvas id="aq-cv"></canvas>
+  <div class="aq-inner">
+    <p class="aq-sym">♒</p>
+    <p class="aq-label">Aquarius — February 6, 2007</p>
+    <p class="aq-body">
+      りさの星座、みずがめ座。<br>
+      聡明で自由で、誰よりも温かい人。<br><br>
+      この世界中で<br>
+      <strong>僕が見つけた、たった一つの光。</strong>
+    </p>
+  </div>
+</section>
+
+<!-- ═══ I ═══ -->
+<section class="sc letter">
+  <div class="card">
+    <p class="c-num">I</p>
+    <h2 class="c-head">はじめて目が合ったとき</h2>
+    <div class="c-line"></div>
+    <p class="c-body">
+      ISEFの会場で、初めて目が合った瞬間。<br>
+      世界がスローモーションになった。<br><br>
+      たくさんの人がいたのに、<br>
+      りさだけが光っていた。<br><br>
+      あの日から僕の毎日は、<br>
+      <em>りさ色に染まり始めた。</em>
+    </p>
+  </div>
+</section>
+
+<!-- ═══ II ═══ -->
+<section class="sc letter">
+  <div class="card">
+    <p class="c-num">II</p>
+    <h2 class="c-head">何気ない瞬間たち</h2>
+    <div class="c-line"></div>
+    <p class="c-body">
+      深夜まで続いた電話。<br>
+      くだらないことで笑い合った夜。<br>
+      何も言わなくても温かかった沈黙。<br><br>
+      海を越え、時差を超えて、<br>
+      りさの声を聞くだけで<br>
+      <em>世界はやさしくなった。</em>
+    </p>
+  </div>
+</section>
+
+<!-- ═══ III ═══ -->
+<section class="sc letter">
+  <div class="card">
+    <p class="c-num">III</p>
+    <h2 class="c-head">いつも、君のそばに</h2>
+    <div class="c-line"></div>
+    <p class="c-body">
+      辛い日、りさの声が僕を救ってくれた。<br>
+      不安な夜、りさの言葉が僕を包んでくれた。<br><br>
+      りさがいるだけで息ができる。<br>
+      りさがいるだけで生きていける。<br><br>
+      <em>りさのいない世界なんて、もう想像できない。</em>
+    </p>
+    <div class="handwritten" data-type="いつだって、どこにいても、僕はりさのそばにいるよ。"></div>
+  </div>
+</section>
+
+<!-- ═══ IV ═══ -->
+<section class="sc letter">
+  <div class="card">
+    <p class="c-num">IV</p>
+    <h2 class="c-head">300日は、まだ序章</h2>
+    <div class="c-line"></div>
+    <p class="c-body">
+      300日はまだ始まりに過ぎない。<br><br>
+      一緒に見たい朝焼けがある。<br>
+      一緒に歩きたい道がある。<br>
+      一緒に泣いて、一緒に笑いたい。<br><br>
+      僕たちの前にどんな未来が待っていても、<br>
+      <em>最後まで、りさと一緒に歩きたい。</em>
+    </p>
+    <div class="handwritten" data-type="りさだけを愛してる。これからも、永遠に。"></div>
+  </div>
+</section>
+
+<!-- ═══ QUIZ GATE ═══ -->
+<section id="qgate" class="sc" style="min-height:35vh">
+  <div class="card" style="filter:none;opacity:1;transform:none">
+    <div data-gate>
+      <p class="gate-h">でもその前に…</p>
+      <p class="gate-p">준섭の주접クイズ、全問正解できる？</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ QUIZ ═══ -->
+<section id="quiz" class="sc">
+  <div class="qbox">
+    <div class="qdots" id="qdots"></div>
+    <div id="qa"></div>
+  </div>
+</section>
+
+<!-- ═══ GAME ═══ -->
+<section id="game" class="sc">
+  <p class="g-t">Last Mission</p>
+  <p class="g-s">光の粒を10個集めて、最後のメッセージを開こう</p>
+  <div id="gwrap"><canvas id="gcv"></canvas></div>
+  <p class="g-h">Light <b id="gcount">0</b> / 10</p>
+  <div id="gdone">
+    <p>全部集めたね — おめでとう ✦</p>
+    <button class="qnx on" id="fbtn">最後のメッセージへ →</button>
+  </div>
+</section>
+
+<!-- ═══ FINALE ═══ -->
+<section id="finale" class="sc">
+  <div class="f-veil" id="fveil"></div>
+  <canvas id="fcv"></canvas>
+  <div class="f-wrap">
+    <div class="f-heart">♥</div>
+    <h2 class="f-head">りさ、<i>愛してる。</i><br>世界の誰よりも。</h2>
+    <p class="f-msg">
+      300日間、僕のそばにいてくれてありがとう。<br>
+      ホワイトデーに伝えたいことは一つだけ。<br><br>
+      <strong>僕はりさだけを愛してる。</strong><br>
+      <strong>ずっと、永遠に、りさだけを。</strong><br><br>
+      これからの道がどんなものでも、<br>
+      嬉しい日も、辛い日も、<br>
+      最後の最後まで、りさと一緒にいたい。<br><br>
+      世界のどこにいても、<br>
+      どれだけ離れていても、<br>
+      <strong>僕の心はいつもりさのとなりにある。</strong><br><br>
+      いつも、いつまでも。<br>
+      <strong>本当に、心から、愛してるよ。</strong>
+    </p>
+    <p class="f-sig">— 永遠に愛を込めて、준섭より</p>
+    <p class="f-end">これからも、ずっとずっと、ふたりで ∞</p>
+  </div>
+</section>
+
+<script>
+/* ══════════════════════════════════════════════
+   BOKEH CANVAS — warm golden light circles
+   ══════════════════════════════════════════════ */
+(function(){
+const cv=document.getElementById('bokeh-cv'),c=cv.getContext('2d');
+let W,H,dpr,scrollP=0;
+const bokeh=[];
+let motes=[];
+let mx=-100,my=-100;
+
+function resize(){
+  dpr=Math.min(devicePixelRatio||1,2);
+  W=innerWidth;H=innerHeight;
+  cv.width=W*dpr;cv.height=H*dpr;
+  cv.style.width=W+'px';cv.style.height=H+'px';
+  c.setTransform(dpr,0,0,dpr,0,0);
+  if(!bokeh.length) makeBokeh();
+}
+
+function makeBokeh(){
+  bokeh.length=0;
+  const n=Math.min(28,Math.floor(W*H/50000));
+  const colors=[
+    [200,160,80],[224,200,136],[192,120,104],
+    [216,168,160],[180,150,100],[200,180,140]
+  ];
+  for(let i=0;i<n;i++){
+    const col=colors[Math.floor(Math.random()*colors.length)];
+    bokeh.push({
+      x:Math.random()*W,y:Math.random()*H,
+      r:Math.random()*80+30,
+      a:.02+Math.random()*.04,
+      vx:(Math.random()-.5)*.15,vy:(Math.random()-.5)*.1,
+      depth:Math.random(),
+      col:`${col[0]},${col[1]},${col[2]}`
+    });
+  }
+}
+
+function draw(){
+  c.clearRect(0,0,W,H);
+
+  // Bokeh circles with parallax
+  for(const b of bokeh){
+    const py=b.y+scrollP*b.depth*120;
+    const wy=((py%H)+H)%H;
+    b.x+=b.vx;
+    if(b.x<-b.r)b.x=W+b.r;
+    if(b.x>W+b.r)b.x=-b.r;
+
+    c.beginPath();
+    c.arc(b.x,wy,b.r,0,Math.PI*2);
+    c.fillStyle=`rgba(${b.col},${b.a})`;
+    c.fill();
+
+    // Soft edge glow
+    const g=c.createRadialGradient(b.x,wy,b.r*.6,b.x,wy,b.r);
+    g.addColorStop(0,`rgba(${b.col},${b.a*.5})`);
+    g.addColorStop(1,`rgba(${b.col},0)`);
+    c.beginPath();c.arc(b.x,wy,b.r,0,Math.PI*2);
+    c.fillStyle=g;c.fill();
+  }
+
+  // Cursor golden motes (desktop)
+  if(mx>0){
+    if(Math.random()<.3){
+      motes.push({
+        x:mx+(Math.random()-.5)*20,
+        y:my+(Math.random()-.5)*20,
+        r:Math.random()*2+.8,
+        life:1,
+        vx:(Math.random()-.5)*.5,
+        vy:Math.random()*.3+.1,
+        col:Math.random()>.5?'200,160,80':'224,200,136'
+      });
+    }
+  }
+
+  for(let i=motes.length-1;i>=0;i--){
+    const m=motes[i];
+    m.x+=m.vx;m.y+=m.vy;m.life-=.012;
+    if(m.life<=0){motes.splice(i,1);continue;}
+    c.beginPath();c.arc(m.x,m.y,m.r*m.life,0,Math.PI*2);
+    c.fillStyle=`rgba(${m.col},${m.life*.6})`;c.fill();
+  }
+
+  requestAnimationFrame(draw);
+}
+
+resize();requestAnimationFrame(draw);
+addEventListener('resize',()=>{resize();makeBokeh();});
+addEventListener('scroll',()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  scrollP=scrollY/max;
+  document.getElementById('prog').style.width=(scrollP*100)+'%';
+
+  // Light leaks based on scroll
+  const l1=scrollP<.3?scrollP/.3:scrollP<.6?1:(1-(scrollP-.6)/.4);
+  const l2=scrollP<.4?0:scrollP<.7?(scrollP-.4)/.3:1-(scrollP-.7)/.3;
+  document.getElementById('leak1').style.opacity=Math.max(0,l1)*.6;
+  document.getElementById('leak2').style.opacity=Math.max(0,l2)*.5;
+},{passive:true});
+
+if(matchMedia('(pointer:fine)').matches){
+  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+}
+})();
+
+/* ══════════════════════════════════════════════
+   AQUARIUS CONSTELLATION — warm gold on cream
+   ══════════════════════════════════════════════ */
+(function(){
+const cv=document.getElementById('aq-cv'),c=cv.getContext('2d');
+let W,H,dpr,prog=0,vis=false;
+
+const pts=[
+  {x:.22,y:.25},{x:.30,y:.22},{x:.37,y:.28},{x:.42,y:.34},
+  {x:.48,y:.37},{x:.43,y:.44},{x:.50,y:.50},{x:.56,y:.47},
+  {x:.62,y:.52},{x:.57,y:.58},{x:.64,y:.63},{x:.70,y:.55},
+  {x:.76,y:.60},{x:.72,y:.69}
+];
+const lines=[
+  [0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],
+  [8,9],[9,10],[10,11],[11,12],[12,13],[7,11]
+];
+
+function resize(){
+  dpr=Math.min(devicePixelRatio||1,2);
+  const el=cv.parentElement;
+  W=el.clientWidth;H=el.clientHeight;
+  cv.width=W*dpr;cv.height=H*dpr;
+  cv.style.width=W+'px';cv.style.height=H+'px';
+  c.setTransform(dpr,0,0,dpr,0,0);
+}
+
+function draw(){
+  c.clearRect(0,0,W,H);
+  if(vis&&prog<1)prog=Math.min(1,prog+.006);
+  if(prog>0){
+    const p=pts.map(s=>({x:s.x*W,y:s.y*H}));
+    const total=lines.length, drawn=Math.floor(prog*total);
+
+    c.strokeStyle='rgba(200,160,80,.18)';c.lineWidth=1;
+    for(let i=0;i<drawn&&i<total;i++){
+      const[a,b]=lines[i];
+      c.beginPath();c.moveTo(p[a].x,p[a].y);c.lineTo(p[b].x,p[b].y);c.stroke();
+    }
+    if(drawn<total){
+      const f=(prog*total)%1,[a,b]=lines[drawn];
+      c.beginPath();c.moveTo(p[a].x,p[a].y);
+      c.lineTo(p[a].x+(p[b].x-p[a].x)*f,p[a].y+(p[b].y-p[a].y)*f);c.stroke();
+    }
+
+    const sv=Math.min(p.length,Math.ceil(prog*p.length*1.5));
+    for(let i=0;i<sv&&i<p.length;i++){
+      c.beginPath();c.arc(p[i].x,p[i].y,7,0,Math.PI*2);
+      c.fillStyle='rgba(200,160,80,.06)';c.fill();
+      c.beginPath();c.arc(p[i].x,p[i].y,2.5,0,Math.PI*2);
+      c.fillStyle='rgba(200,160,80,.5)';c.fill();
+      c.beginPath();c.arc(p[i].x,p[i].y,.8,0,Math.PI*2);
+      c.fillStyle='rgba(180,140,60,.8)';c.fill();
+    }
+  }
+  requestAnimationFrame(draw);
+}
+
+resize();requestAnimationFrame(draw);
+new IntersectionObserver(([e])=>{
+  if(e.isIntersecting){vis=true;document.querySelector('.aq-inner').classList.add('focused');}
+},{threshold:.25}).observe(document.getElementById('aq'));
+addEventListener('resize',resize);
+})();
+
+/* ══════════════════════════════════════════════
+   CAMERA FOCUS REVEALS + TYPEWRITER
+   ══════════════════════════════════════════════ */
+const focusObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('focused');
+      // Typewriter effect for handwritten lines
+      e.target.querySelectorAll('.handwritten[data-type]').forEach(el=>{
+        if(el.dataset.done)return;
+        el.dataset.done='1';
+        const txt=el.dataset.type;
+        el.innerHTML='<span class="pen"></span>';
+        let i=0;
+        const iv=setInterval(()=>{
+          if(i<txt.length){
+            el.insertBefore(document.createTextNode(txt[i]),el.querySelector('.pen'));
+            i++;
+          } else {clearInterval(iv);setTimeout(()=>{const pen=el.querySelector('.pen');if(pen)pen.remove();},2000);}
+        },80);
+      });
+    }
+  });
+},{threshold:.25});
+
+document.querySelectorAll('.card').forEach(el=>focusObs.observe(el));
+
+// Quiz gate
+const gateObs=new IntersectionObserver(([e])=>{
+  if(e.isIntersecting){
+    const g=e.target.querySelector('[data-gate]');
+    if(g)g.classList.add('focused');
+  }
+},{threshold:.3});
+document.querySelectorAll('#qgate').forEach(el=>gateObs.observe(el));
+
+/* ══════════════════════════════════════════════
+   QUIZ
+   ══════════════════════════════════════════════ */
+const QD=[
+  {cat:'l',lb:'♡ 주접 Quiz',q:'준섭の一日の中で、一番幸せな瞬間は？',
+    o:['研究がうまくいった時','美味しいものを食べた時','りさからメッセージが来た瞬間','ゲームで勝った時'],
+    a:2,fb:'りさの通知が光るだけで世界が変わる。既読がつくまでの3秒が、僕の一日で一番長い3秒。'},
+  {cat:'l',lb:'♡ 주접 Quiz',q:'준섭이 りさのことを一日に何回くらい思い出す？',
+    o:['10回くらい','50回くらい','数えきれない','そもそも忘れた瞬間がない'],
+    a:3,fb:'忘れた瞬間なんてない。朝起きた瞬間から寝る直前まで、頭の中はずっとりさでいっぱい。'},
+  {cat:'n',lb:'🧠 恋の科学',q:'恋をしている人の脳は、ある中毒状態と同じパターンを示す。それは何？',
+    o:['カフェイン中毒','チョコレート中毒','コカイン中毒と同じドーパミン回路','ゲーム中毒'],
+    a:2,fb:'科学的に恋は一種の「中毒」。つまり僕はりさ中毒。治療法はない。一生このままがいい。'},
+  {cat:'n',lb:'🧠 恋の科学',q:'好きな人の写真を見るだけで脳内で起きることは？',
+    o:['血圧が下がる','痛みが最大44%軽減される','記憶力が3倍になる','体温が2度上がる'],
+    a:1,fb:'スタンフォード大学の研究で実証済み。りさの写真は僕にとって最強の鎮痛剤。副作用はドキドキだけ。'},
+  {cat:'l',lb:'♡ 주접 Quiz',q:'준섭にとって「家」とは？',
+    o:['韓国の実家','KAISTの寮','りさがいる場所','特にない'],
+    a:2,fb:'りさがいる場所が僕の家。国も場所も関係ない。りさの隣が、僕の帰る場所。'},
+  {cat:'l',lb:'♡ 주접 Quiz',q:'준섭이 りさに一番望んでいることは？',
+    o:['世界的な研究者になること','毎日電話すること','これから先もずっと、何気ない日常を一緒に過ごすこと','僕のことを一番好きでいること'],
+    a:2,fb:'特別なことじゃなくていい。りさと「おはよう」「おやすみ」を言い合う毎日が、僕にとっての永遠。'},
+  {cat:'l',lb:'♡ Final Question',q:'준섭이 りさを好きな理由は？',
+    o:['りさが美人だから','りさが頭いいから','りさが優しいから','理由なんてない。りさだから好き。'],
+    a:3,fb:'理由なんて関係ない。りさがりさだから好き。全部ひっくるめて、存在そのものが愛おしい。'}
+];
+let qi=0,locked=false;
+
+function dots(){
+  const w=document.getElementById('qdots');w.innerHTML='';
+  QD.forEach((_,i)=>{const d=document.createElement('div');d.className='qd'+(i===qi?' on':'')+(i<qi?' ok':'');w.appendChild(d);});
+}
+
+function renderQ(){
+  const q=QD[qi],area=document.getElementById('qa');
+  const cc=q.cat==='l'?'qcat-l':'qcat-n';
+  let oh='';q.o.forEach((o,i)=>{oh+=`<div class="qo" onclick="pick(${i})">${o}</div>`;});
+  area.innerHTML=`<p class="qtag">Question ${qi+1} / ${QD.length}</p><p class="qcat ${cc}">${q.lb}</p><p class="qq">${q.q}</p><div class="qopts">${oh}</div><p class="qfb" id="qfb"></p><button class="qnx" id="qnx" onclick="nxt()">次へ →</button>`;
+  locked=false;dots();
+}
+
+window.pick=function(idx){
+  if(locked)return;locked=true;
+  const q=QD[qi],opts=document.querySelectorAll('.qo'),fb=document.getElementById('qfb'),nx=document.getElementById('qnx');
+  opts.forEach(o=>o.style.pointerEvents='none');
+  if(idx===q.a){opts[idx].classList.add('yes');fb.textContent=q.fb;fb.classList.add('on');nx.classList.add('on');}
+  else{opts[idx].classList.add('no');setTimeout(()=>{opts[idx].classList.remove('no');opts.forEach(o=>o.style.pointerEvents='auto');locked=false;fb.textContent='もう一回考えてみて…';fb.classList.add('on');setTimeout(()=>fb.classList.remove('on'),1400);},600);}
+};
+window.nxt=function(){
+  qi++;
+  if(qi<QD.length)renderQ();
+  else{document.getElementById('quiz').style.display='none';const g=document.getElementById('game');g.classList.add('on');g.scrollIntoView({behavior:'smooth'});initGame();}
+};
+renderQ();
+
+/* ══════════════════════════════════════════════
+   MINI GAME — Catch golden light motes
+   ══════════════════════════════════════════════ */
+function initGame(){
+  const wrap=document.getElementById('gwrap'),cv=document.getElementById('gcv'),c=cv.getContext('2d');
+  let cw,ch,dpr;
+
+  function resize(){
+    dpr=Math.min(devicePixelRatio||1,2);
+    cw=wrap.clientWidth;ch=wrap.clientHeight;
+    cv.width=cw*dpr;cv.height=ch*dpr;
+    cv.style.width=cw+'px';cv.style.height=ch+'px';
+    c.setTransform(dpr,0,0,dpr,0,0);
+  }
+  resize();
+
+  let items=[],caught=0,mx=cw/2,my=ch/2,on=true,sparks=[];
+  const R=24;
+
+  function spawn(){
+    if(!on)return;
+    items.push({
+      x:Math.random()*(cw-24)+12,y:-12,
+      r:Math.random()*4+5,
+      vy:Math.random()*1+.6,
+      wb:Math.random()*Math.PI*2,
+      ws:Math.random()*.02+.008,
+      col:['200,160,80','224,200,136','192,120,104','216,168,160'][Math.floor(Math.random()*4)]
+    });
+  }
+
+  function burst(x,y){
+    for(let i=0;i<10;i++)sparks.push({
+      x,y,vx:(Math.random()-.5)*4,vy:(Math.random()-.5)*4-1,
+      l:1,sz:Math.random()*2.5+1,
+      col:Math.random()>.5?'200,160,80':'224,200,136'
+    });
+  }
+
+  wrap.addEventListener('mousemove',e=>{const r=wrap.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;});
+  wrap.addEventListener('touchmove',e=>{e.preventDefault();const r=wrap.getBoundingClientRect();mx=e.touches[0].clientX-r.left;my=e.touches[0].clientY-r.top;},{passive:false});
+
+  let tk=0;
+  function loop(){
+    c.clearRect(0,0,cw,ch);
+    if(on){
+      tk++;if(tk%30===0)spawn();
+
+      // Warm collector glow
+      const cg=c.createRadialGradient(mx,my,0,mx,my,R+15);
+      cg.addColorStop(0,'rgba(200,160,80,.06)');
+      cg.addColorStop(1,'rgba(200,160,80,0)');
+      c.fillStyle=cg;c.fillRect(mx-R-15,my-R-15,(R+15)*2,(R+15)*2);
+
+      c.beginPath();c.arc(mx,my,R,0,Math.PI,false);
+      c.strokeStyle='rgba(200,160,80,.35)';c.lineWidth=1.2;c.stroke();
+
+      for(let i=items.length-1;i>=0;i--){
+        const it=items[i];it.y+=it.vy;it.wb+=it.ws;it.x+=Math.sin(it.wb)*.8;
+
+        // Draw warm light mote
+        const mg=c.createRadialGradient(it.x,it.y,0,it.x,it.y,it.r*2);
+        mg.addColorStop(0,`rgba(${it.col},.6)`);
+        mg.addColorStop(.5,`rgba(${it.col},.15)`);
+        mg.addColorStop(1,`rgba(${it.col},0)`);
+        c.beginPath();c.arc(it.x,it.y,it.r*2,0,Math.PI*2);c.fillStyle=mg;c.fill();
+
+        c.beginPath();c.arc(it.x,it.y,it.r*.4,0,Math.PI*2);
+        c.fillStyle=`rgba(255,248,240,.8)`;c.fill();
+
+        if(Math.hypot(it.x-mx,it.y-my)<R+it.r){
+          items.splice(i,1);caught++;document.getElementById('gcount').textContent=caught;burst(it.x,it.y);
+          if(caught>=10){on=false;setTimeout(()=>document.getElementById('gdone').style.display='block',500);}
+          continue;
+        }
+        if(it.y>ch+20)items.splice(i,1);
+      }
+    }
+    for(let i=sparks.length-1;i>=0;i--){
+      const p=sparks[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.l-=.018;
+      if(p.l<=0){sparks.splice(i,1);continue;}
+      c.beginPath();c.arc(p.x,p.y,p.sz*p.l,0,Math.PI*2);
+      c.fillStyle=`rgba(${p.col},${p.l})`;c.fill();
+    }
+    requestAnimationFrame(loop);
+  }
+  loop();
+}
+
+/* ══════════════════════════════════════════════
+   FINALE
+   ══════════════════════════════════════════════ */
+document.getElementById('fbtn').addEventListener('click',()=>{
+  const f=document.getElementById('finale');f.classList.add('on');
+  f.scrollIntoView({behavior:'smooth'});initFinale();
+});
+
+function initFinale(){
+  const cv=document.getElementById('fcv'),c=cv.getContext('2d');
+  let W,H,items=[];
+
+  function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+  resize();
+
+  function make(sy){
+    const isPetal=Math.random()>.2;
+    return{
+      x:Math.random()*W,y:sy!==undefined?sy:-10,
+      sz:isPetal?Math.random()*7+3:Math.random()*1.5+.5,
+      vy:isPetal?Math.random()*.7+.25:Math.random()*.2+.05,
+      vx:(Math.random()-.5)*.4,
+      rot:Math.random()*Math.PI*2,rs:(Math.random()-.5)*.015,
+      a:isPetal?Math.random()*.25+.1:Math.random()*.35+.15,
+      t:isPetal?'p':'m',
+      col:isPetal?
+        (Math.random()>.5?'216,150,140':'228,180,170'):
+        (Math.random()>.6?'200,160,80':'224,200,136')
+    };
+  }
+
+  for(let i=0;i<80;i++)items.push(make(Math.random()*H));
+
+  function draw(){
+    c.clearRect(0,0,W,H);
+    if(items.length<110&&Math.random()<.15)items.push(make());
+    for(let i=items.length-1;i>=0;i--){
+      const p=items[i];p.y+=p.vy;p.x+=p.vx+Math.sin(p.y*.006)*.2;p.rot+=p.rs;
+      if(p.y>H+15){items[i]=make();continue;}
+      c.save();c.translate(p.x,p.y);c.rotate(p.rot);c.globalAlpha=p.a;
+      if(p.t==='p'){
+        c.beginPath();c.ellipse(0,0,p.sz,p.sz*.45,0,0,Math.PI*2);
+        c.fillStyle=`rgba(${p.col},1)`;c.fill();
+      } else {
+        const g=c.createRadialGradient(0,0,0,0,0,p.sz*2);
+        g.addColorStop(0,`rgba(${p.col},.5)`);g.addColorStop(1,`rgba(${p.col},0)`);
+        c.beginPath();c.arc(0,0,p.sz*2,0,Math.PI*2);c.fillStyle=g;c.fill();
+      }
+      c.restore();
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+  addEventListener('resize',resize);
+}
+</script>
+</body>
+</html>
